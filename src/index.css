@@ -1,0 +1,87 @@
+
+@import "tailwindcss";
+
+/* Global settings */
+:root {
+  font-family: Inter, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Dark Theme */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+:root[data-theme="dark"] body {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+/* Light Theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+  background-color: #f8fafc;
+  color: #18181b;
+}
+
+:root[data-theme="light"] body {
+  background-color: #f8fafc;
+  color: #18181b;
+}
+
+/* Light Theme Backgrounds */
+:root[data-theme="light"] [class*="bg-[#09090b]"] {
+  background-color: #f8fafc !important;
+}
+
+:root[data-theme="light"] [class*="bg-zinc-950"] {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="light"] [class*="bg-zinc-900"] {
+  background-color: #f1f5f9 !important;
+}
+
+/* Light Theme Text */
+:root[data-theme="light"] [class*="text-white"] {
+  color: #18181b !important;
+}
+
+:root[data-theme="light"] [class*="text-zinc-400"] {
+  color: #52525b !important;
+}
+
+:root[data-theme="light"] [class*="text-zinc-300"] {
+  color: #3f3f46 !important;
+}
+
+/* Light Theme Borders */
+:root[data-theme="light"] [class*="border-white/10"] {
+  border-color: #e4e4e7 !important;
+}
+
+/* Selection */
+::selection {
+  background: #8b5cf6;
+  color: white;
+}
