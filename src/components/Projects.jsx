@@ -19,7 +19,7 @@ const projects = [
       "https://github.com/sreeramanadhan88-a11y/To-do-React-Project.html",
   },
   {
-    title: "Google Calendar Clone",
+    title: "Calendar",
     description:
       "A calendar application for managing study schedules and events, featuring JWT authentication and a responsive interface.",
     technologies: [
