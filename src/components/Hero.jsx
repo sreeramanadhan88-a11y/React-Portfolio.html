@@ -1,13 +1,16 @@
+
 import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
 import photo from "../assets/profile.jpeg";
 
-// Replace with your real links.
-// Put resume.pdf inside the /public folder.
-const GITHUB_URL = "https://github.com/sreeramanadhan88-a11y?tab=repositories";
-const LINKEDIN_URL = "https://www.linkedin.com/in/s-sree-ramanadhan-60b42340a/";
-const RESUME_URL = "src/Sree Ram Full Stack Developer (3).pdf";
+const GITHUB_URL =
+  "https://github.com/sreeramanadhan88-a11y?tab=repositories";
+
+const LINKEDIN_URL =
+  "https://www.linkedin.com/in/s-sree-ramanadhan-60b42340a/";
+
+const RESUME_URL = `${import.meta.env.BASE_URL}resume.pdf`;
 
 const SOCIALS = [
   { label: "GitHub", href: GITHUB_URL, icon: FaGithub },
@@ -15,7 +18,6 @@ const SOCIALS = [
 ];
 
 function Hero() {
-  // Falls back to the "SR" initials if the photo fails to load
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
@@ -23,7 +25,7 @@ function Hero() {
       id="home"
       className="relative overflow-hidden bg-zinc-950 text-white"
     >
-      {/* Soft background glow */}
+      {/* Background Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-purple-600/20 blur-3xl"
@@ -49,15 +51,17 @@ function Hero() {
             Django, Django REST Framework, JavaScript and React.
           </p>
 
+          {/* Buttons */}
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
             <a
               href={RESUME_URL}
-              download="Sree_Ram_Resume.pdf"
+              download="Sree Ram Full Stack Developer (4).pdf"
               className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-5 py-3 font-medium text-white transition hover:bg-purple-500"
             >
               <FiDownload aria-hidden="true" />
               Download Resume
             </a>
+
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 font-medium text-zinc-200 transition hover:border-purple-500 hover:text-white"
@@ -67,6 +71,7 @@ function Hero() {
             </a>
           </div>
 
+          {/* Social Links */}
           <div className="mt-8 flex justify-center gap-3 md:justify-start">
             {SOCIALS.map(({ label, href, icon: Icon }) => (
               <a
@@ -83,7 +88,7 @@ function Hero() {
           </div>
         </div>
 
-        {/* Profile photo */}
+        {/* Profile Photo */}
         <div className="flex justify-center">
           <div className="h-60 w-60 overflow-hidden rounded-full border-2 border-purple-500/40 bg-zinc-900 shadow-[0_0_80px_-20px] shadow-purple-600 md:h-72 md:w-72">
             {photoFailed ? (
