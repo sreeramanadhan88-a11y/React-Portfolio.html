@@ -52,7 +52,7 @@ function Hero() {
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
             <a
               href={RESUME_URL}
-              download="Sree Ram Full Stack Developer(3).pdf"
+              download="Sree Ram Full Stack Developer(3)(1).pdf"
               className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-5 py-3 font-medium text-white transition hover:bg-purple-500"
             >
               <FiDownload aria-hidden="true" />
