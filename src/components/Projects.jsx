@@ -1,4 +1,6 @@
+
 import { useEffect, useRef, useState } from "react";
+
 import calendarCover from "../assets/projects/calendar-cover.png";
 import neontaskflow from "../assets/projects/ToDo Project.png";
 import dashboardCover from "../assets/projects/dashboard-cover.png";
@@ -7,6 +9,7 @@ import employeeCover from "../assets/projects/employee-cover.png";
 import criticMikeCover from "../assets/projects/critic-mike-cover.png";
 import vehicleCover from "../assets/projects/vehicle-rental-cover.png";
 import tableCover from "../assets/projects/table-booking-cover.png";
+
 import { FaGithub, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 
 const projects = [
@@ -21,7 +24,7 @@ const projects = [
   },
   {
     title: "React To-Do Application",
-    image:neontaskflow,
+    image: neontaskflow,
     description:
       "A full-stack task management application that allows users to create, view, edit, delete and track tasks.",
     technologies: ["React", "Python", "Django REST", "Axios"],
@@ -30,7 +33,7 @@ const projects = [
   },
   {
     title: "Calendar",
-    image:calendarCover,
+    image: calendarCover,
     description:
       "A calendar application for managing study schedules and events, featuring JWT authentication and a responsive interface.",
     technologies: [
@@ -76,7 +79,8 @@ const projects = [
     description:
       "A vehicle rental application designed to manage vehicle information, rental bookings and customer details.",
     technologies: ["Python", "Django", "SQLite", "HTML", "CSS"],
-    github: "https://github.com/sreeramanadhan88-a11y/Vehicle-Rental-Project",
+    github:
+      "https://github.com/sreeramanadhan88-a11y/Vehicle-Rental-Project",
   },
   {
     title: "Table Booking System",
@@ -84,7 +88,8 @@ const projects = [
     description:
       "A restaurant table booking application that allows customers to book tables and manage reservations.",
     technologies: ["Python", "Django", "SQLite", "HTML", "CSS"],
-    github: "https://github.com/sreeramanadhan88-a11y/Table-Booking-Project.Html",
+    github:
+      "https://github.com/sreeramanadhan88-a11y/Table-Booking-Project.Html",
   },
 ];
 
@@ -92,8 +97,13 @@ function ProjectModal({ project, onClose }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
-    dialogRef.current.showModal();
-    document.body.style.overflow = "hidden"; // stop background scrolling
+    const dialog = dialogRef.current;
+
+    if (!dialog) return;
+
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -102,8 +112,10 @@ function ProjectModal({ project, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose} // also runs when Esc is pressed
-      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      onClose={onClose}
+      onClick={(e) =>
+        e.target === e.currentTarget && e.currentTarget.close()
+      }
       aria-labelledby="modal-title"
       className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-zinc-900 p-0 text-white backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
@@ -112,6 +124,7 @@ function ProjectModal({ project, onClose }) {
           <h3 id="modal-title" className="text-2xl font-bold">
             {project.title}
           </h3>
+
           <button
             type="button"
             onClick={() => dialogRef.current.close()}
@@ -130,7 +143,9 @@ function ProjectModal({ project, onClose }) {
           />
         )}
 
-        <p className="mb-5 leading-7 text-zinc-300">{project.description}</p>
+        <p className="mb-5 leading-7 text-zinc-300">
+          {project.description}
+        </p>
 
         <div className="mb-6 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
@@ -146,7 +161,7 @@ function ProjectModal({ project, onClose }) {
         <a
           href={project.github}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-5 py-3 text-sm font-semibold transition hover:bg-purple-500"
         >
           <FaGithub /> View Source
@@ -165,7 +180,6 @@ function Projects() {
       className="scroll-mt-20 bg-[#09090b] px-6 py-24 text-white"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Heading */}
         <div className="mb-14">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-purple-400">
             My recent work
@@ -181,7 +195,6 @@ function Projects() {
           </p>
         </div>
 
-        {/* Project Cards */}
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <div
@@ -189,17 +202,16 @@ function Projects() {
               onClick={() => setSelectedProject(project)}
               className="group cursor-pointer rounded-2xl border border-white/10 bg-zinc-900/60 p-7 transition-all duration-300 hover:-translate-y-2 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/5"
             >
-              {/* Project Cover Image */}
-  {project.image && (
-    <div className="mb-6 overflow-hidden rounded-xl">
-      <img
-        src={project.image}
-        alt={`${project.title} cover`}
-        className="aspect-[12/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-    </div>
-  )}
-              {/* Project Number and GitHub */}
+              {project.image && (
+                <div className="mb-6 overflow-hidden rounded-xl">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} cover`}
+                    className="aspect-[12/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              )}
+
               <div className="mb-6 flex items-center justify-between">
                 <span className="text-3xl font-bold text-purple-500/50">
                   {String(index + 1).padStart(2, "0")}
@@ -208,7 +220,7 @@ function Projects() {
                 <a
                   href={project.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   aria-label={`GitHub repository for ${project.title}`}
                   className="text-xl text-zinc-400 transition hover:text-purple-400"
@@ -217,20 +229,20 @@ function Projects() {
                 </a>
               </div>
 
-              {/* Project Title */}
               <h3 className="mb-3 text-xl font-bold transition group-hover:text-purple-400">
-                {/* a button, so keyboard users can open the modal too */}
-                <button type="button" className="cursor-pointer text-left">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="cursor-pointer text-left"
+                >
                   {project.title}
                 </button>
               </h3>
 
-              {/* Description */}
               <p className="mb-6 min-h-24 text-sm leading-7 text-zinc-400">
                 {project.description}
               </p>
 
-              {/* Technologies */}
               <div className="mb-6 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <span
@@ -242,11 +254,10 @@ function Projects() {
                 ))}
               </div>
 
-              {/* GitHub Link */}
               <a
                 href={project.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-purple-400 transition hover:text-purple-300"
               >
